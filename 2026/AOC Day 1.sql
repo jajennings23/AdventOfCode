@@ -1,9 +1,8 @@
--- INIT database
 CREATE TABLE Product (
   ProductID INT
 );
 
-INSERT INTO Product VALUES
+INSERT INTO product VALUES
 (290),
 (698),
 (821),
@@ -2016,22 +2015,21 @@ INSERT INTO Product VALUES
 (827),
 (267),
 (628)
-
---Part 1
-select 
-  productid,
-  row_num 
+--Step 1
+SELECT CAST(ROUND(EXP(SUM(LOG(a.Productid))), 0) AS BIGINT) AS MultiplyResult 
 from 
-  (
-    select 
-    *,
-    ROW_NUMBER() OVER (Partition BY productid order by productid asc) as row_num 
-    from Product
-  )a
-order by row_num desc
-
---Part 2
-select productid 
-from product 
-group by productid 
-having count(*) <= 2
+(
+  SELECT TOP 3 productid, COUNT(*) AS Count
+  FROM Product
+  GROUP BY ProductID
+  ORDER BY Count DESC
+)a
+--Step 2
+SELECT CAST(ROUND(EXP(SUM(LOG(a.Productid))), 0) AS BIGINT) AS MultiplyResult 
+FROM
+(
+  SELECT productid 
+  FROM Product 
+  GROUP BY productid 
+  HAVING COUNT(*) <= 2
+)a
